@@ -8,10 +8,7 @@
  */
 import { readFileSync } from 'node:fs';
 
-const msg = readFileSync('.git/COMMIT_EDITMSG', 'utf-8')
-  .trim()
-  .split('\n')[0]
-  .trim();
+const msg = readFileSync('.git/COMMIT_EDITMSG', 'utf-8').trim().split('\n')[0].trim();
 
 const commitRE =
   /^(revert: )?(feat|fix|docs|dx|style|refactor|perf|test|workflow|build|ci|chore|types|wip|release)(\(.+\))?: .{1,50}/;

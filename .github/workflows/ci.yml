@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 8
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --no-frozen-lockfile
+
+      - name: Lint
+        run: pnpm run lint
+
+      - name: Typecheck
+        run: pnpm run typecheck
+
+      - name: Unit tests
+        run: pnpm run test:run
+
+      - name: Build
+        run: pnpm run build
+
+      - name: Verify the built package
+        run: |
+          test -f dist/simplewidget.es.js
+          test -f dist/simplewidget.umd.js
+          test -f dist/style.css
+          test -f dist/types/index.d.ts
+          test -f dist/sw-icons.woff
+          # @font-face 只能出现一次
+          test "$(grep -o '@font-face' dist/style.css | wc -l)" -eq "1"
+          # 字体文件必须真的被产出
+          grep -q 'sw-icons.woff' dist/style.css
