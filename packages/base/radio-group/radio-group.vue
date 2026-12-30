@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { provide, reactive, watch } from 'vue';
 
-interface RadioGroupProps {
+export interface RadioGroupProps {
   modelValue?: string | number;
   disabled?: boolean;
 }
@@ -26,13 +26,19 @@ const state = reactive({
   },
 });
 
-watch(() => props.modelValue, (val) => {
-  state.modelValue = val;
-});
+watch(
+  () => props.modelValue,
+  (val) => {
+    state.modelValue = val;
+  },
+);
 
-watch(() => props.disabled, (val) => {
-  state.disabled = val;
-});
+watch(
+  () => props.disabled,
+  (val) => {
+    state.disabled = val;
+  },
+);
 
 provide('radioGroup', state);
 </script>
@@ -42,3 +48,7 @@ provide('radioGroup', state);
     <slot />
   </div>
 </template>
+
+<style lang="scss" scoped>
+@import '../../theme/radio.scss';
+</style>

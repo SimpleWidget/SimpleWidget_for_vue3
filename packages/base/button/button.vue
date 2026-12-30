@@ -8,30 +8,20 @@
 -->
 
 <template>
-  <button
-    class="sw-button"
-    :class="classes"
-    :type="nativeType"
-    :disabled="disabled || loading"
-  >
+  <button class="sw-button" :class="classes" :type="nativeType" :disabled="disabled || loading">
     <span v-if="loading" class="sw-button__loading" />
     <slot />
   </button>
 </template>
 
 <script lang="ts" setup>
-import { computed, toRefs, withDefaults } from 'vue';
+import { computed } from 'vue';
 // 按钮类型
-type ButtonType =
-  | 'primary'
-  | 'success'
-  | 'warning'
-  | 'danger'
-  | 'info'
-  | 'text';
-type ButtonSize = 'medium' | 'large' | 'small' | 'mini';
-type ButtonNativeType = 'button' | 'submit' | 'reset';
-interface ButtonProps {
+export type ButtonType = 'primary' | 'success' | 'warning' | 'danger' | 'info' | 'text';
+// 尺寸统一使用 theme 中的命名: large / middle / small / mini
+export type ButtonSize = 'middle' | 'large' | 'small' | 'mini';
+export type ButtonNativeType = 'button' | 'submit' | 'reset';
+export interface ButtonProps {
   type?: ButtonType;
   size?: ButtonSize;
   nativeType?: ButtonNativeType;
@@ -42,21 +32,16 @@ interface ButtonProps {
 const props = withDefaults(defineProps<ButtonProps>(), {
   nativeType: 'button',
 });
-const { disabled } = toRefs(props);
-function useClasses({ props }) {
-  return computed(() => {
-    return [
-      props.type ? `sw-button-${props.type}` : '',
-      props.size ? `sw-button-${props.size}` : '',
-      {
-        'sw-button-disabled': props.disabled,
-        'sw-button-loading': props.loading,
-      },
-    ];
-  });
-}
-const classes = useClasses({
-  props,
+
+const classes = computed(() => {
+  return [
+    props.type ? `sw-button-${props.type}` : '',
+    props.size ? `sw-button-${props.size}` : '',
+    {
+      'sw-button-disabled': props.disabled,
+      'sw-button-loading': props.loading,
+    },
+  ];
 });
 </script>
 

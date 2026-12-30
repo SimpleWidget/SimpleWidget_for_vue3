@@ -16,4 +16,6 @@ defineProps<{
 }>();
 </script>
 
-<style lang="scss"></style>
+<style lang="scss">
+@import '../../theme/icon.scss';
+</style>

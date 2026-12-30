@@ -1,28 +1,21 @@
 <template>
-  <transition name="sw-tag">
-    <span
-      class="sw-tag"
-      :class="classList"
-      :style="style"
-      @click="handleClick"
-    >
-      <slot name="before" />
-      <slot />
-      <slot name="after" />
-      <span v-if="close" class="sw-tag__close" @click.stop="handleClose">
-        <i class="sw-icon sw-icon-close" />
-      </span>
+  <span class="sw-tag" :class="classList" :style="style" @click="handleClick">
+    <slot name="before" />
+    <slot />
+    <slot name="after" />
+    <span v-if="close" class="sw-tag__close" @click.stop="handleClose">
+      <i class="sw-icon sw-icon-close" />
     </span>
-  </transition>
+  </span>
 </template>
 
 <script lang="ts" setup>
 import { computed } from 'vue';
 
-type TagType = 'primary' | 'success' | 'warning' | 'danger' | 'info' | 'default';
-type TagSize = 'large' | 'middle' | 'small' | 'mini';
+export type TagType = 'primary' | 'success' | 'warning' | 'danger' | 'info' | 'default';
+export type TagSize = 'large' | 'middle' | 'small' | 'mini';
 
-interface TagProps {
+export interface TagProps {
   type?: TagType;
   size?: TagSize;
   close?: boolean;

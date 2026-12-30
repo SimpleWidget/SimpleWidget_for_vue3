@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { ref, onMounted, onUnmounted } from 'vue';
 
-interface BackTopProps {
+export interface BackTopProps {
   target?: string;
   visibleHeight?: number;
   top?: number;
@@ -41,36 +41,5 @@ onUnmounted(() => {
 </template>
 
 <style lang="scss" scoped>
-.sw-back-top {
-  position: fixed;
-  right: 20px;
-  bottom: 20px;
-  width: 40px;
-  height: 40px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background: #2d5af1;
-  color: #fff;
-  border-radius: 50%;
-  cursor: pointer;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
-  font-size: 18px;
-  z-index: 999;
-
-  &:hover {
-    background: #1a4ad6;
-  }
-
-  &-enter-active,
-  &-leave-active {
-    transition: all 0.3s ease;
-  }
-
-  &-enter-from,
-  &-leave-to {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-}
+@import '../../theme/back-top.scss';
 </style>

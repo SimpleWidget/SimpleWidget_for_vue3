@@ -9,7 +9,7 @@
 
       <!-- 输入框 -->
       <input
-        v-model="modelValue"
+        v-model="innerValue"
         class="sw-input__inner"
         :type="inputType"
         :disabled="disabled"
@@ -29,11 +29,7 @@
       />
 
       <!-- 清除按钮 -->
-      <span
-        v-if="clear && modelValue"
-        class="sw-input__clear-btn sw-icon sw-icon-close"
-        @click="handleClear"
-      />
+      <span v-if="clear && modelValue" class="sw-input__clear-btn sw-icon sw-icon-close" @click="handleClear" />
 
       <!-- 密码可见切换 -->
       <span
@@ -61,10 +57,10 @@
 <script lang="ts" setup>
 import { ref, computed, watchEffect } from 'vue';
 
-type InputSize = 'large' | 'middle' | 'small' | 'mini';
-type InputType = 'text' | 'password' | 'number';
+export type InputSize = 'large' | 'middle' | 'small' | 'mini';
+export type InputType = 'text' | 'password' | 'number';
 
-interface InputProps {
+export interface InputProps {
   modelValue?: string | number;
   type?: InputType;
   size?: InputSize;
@@ -117,6 +113,12 @@ const emit = defineEmits<{
   (e: 'search', value: string | number): void;
   (e: 'clear'): void;
 }>();
+
+/** 双向绑定: 通过 emit 更新父组件, 不直接修改 prop */
+const innerValue = computed({
+  get: () => props.modelValue,
+  set: (val: string | number) => emit('update:modelValue', val),
+});
 
 const showPass = ref(false);
 const inputType = ref(props.type);

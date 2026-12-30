@@ -1,7 +1,7 @@
 <script lang="ts" setup>
-import { inject, computed, getCurrentInstance } from 'vue';
+import { inject, computed, onMounted, onBeforeUnmount } from 'vue';
 
-interface OptionProps {
+export interface OptionProps {
   value?: string | number;
   label?: string;
   disabled?: boolean;
@@ -11,17 +11,20 @@ const props = withDefaults(defineProps<OptionProps>(), {
   disabled: false,
 });
 
-const instance = getCurrentInstance();
-const parentInject = inject<{
-  props: { modelValue?: string | number; disabled?: boolean; filterable?: boolean };
-  visible: { value: boolean };
-  filterText: { value: string };
-  selectedLabel: { value: string };
-  handleOptionClick: (value: string | number, label: string) => void;
-} | null>('select', null);
+const parentInject = inject<
+  | {
+      props: { modelValue?: string | number; disabled?: boolean; filterable?: boolean };
+      visible: { value: boolean };
+      filterText: { value: string };
+      selectedLabel: { value: string };
+      handleOptionClick: (value: string | number, label: string) => void;
+      registerOption?: (option: { value: string | number; label: string; disabled: boolean }) => () => void;
+    }
+  | undefined
+>('select', undefined);
 
 const isActive = computed(() => parentInject?.props.modelValue === props.value);
-const isDisabled = computed(() => props.disabled || !!(parentInject?.props.disabled));
+const isDisabled = computed(() => props.disabled || !!parentInject?.props.disabled);
 
 const displayLabel = computed(() => {
   return props.label || props.value?.toString() || '';
@@ -30,6 +33,22 @@ const displayLabel = computed(() => {
 const isFiltered = computed(() => {
   if (!parentInject?.filterText.value) return true;
   return displayLabel.value.toLowerCase().includes(parentInject.filterText.value.toLowerCase());
+});
+
+// 注册到父级 Select, 用于回车选中第一个可用项
+let unregister: (() => void) | undefined;
+onMounted(() => {
+  if (parentInject?.registerOption) {
+    unregister = parentInject.registerOption({
+      value: props.value ?? '',
+      label: displayLabel.value,
+      disabled: isDisabled.value,
+    });
+  }
+});
+
+onBeforeUnmount(() => {
+  unregister?.();
 });
 
 function handleClick() {

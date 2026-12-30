@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { ref, onMounted, onUnmounted } from 'vue';
 
-interface InfiniteScrollingProps {
+export interface InfiniteScrollingProps {
   distance?: number;
 }
 
@@ -43,14 +43,5 @@ onUnmounted(() => {
 </template>
 
 <style lang="scss" scoped>
-.sw-infinite-scrolling {
-  overflow-y: auto;
-  height: 300px;
-
-  &__loading {
-    padding: 20px;
-    text-align: center;
-    color: #999;
-  }
-}
+@import '../../theme/infinite-scrolling.scss';
 </style>

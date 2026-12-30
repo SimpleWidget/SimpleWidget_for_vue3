@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { computed } from 'vue';
 
-interface DialogProps {
+export interface DialogProps {
   visible: boolean;
   title?: string;
   width?: string | number;
@@ -44,6 +44,16 @@ const dialogClasses = computed(() => ({
   'sw-dialog': true,
   'sw-dialog__fullscreen': props.fullscreen,
 }));
+
+/** width 支持数字(px)与字符串, 应用于弹窗容器 */
+const containerStyle = computed(() => {
+  if (props.width === undefined || props.width === null || props.width === '') {
+    return {};
+  }
+  return {
+    width: typeof props.width === 'number' ? `${props.width}px` : props.width,
+  };
+});
 </script>
 
 <template>
@@ -53,7 +63,7 @@ const dialogClasses = computed(() => ({
         <div v-if="showMask" class="sw-dialog__mask" @click="maskClick" />
         <div class="sw-dialog__wrapper">
           <transition name="sw-dialog__container-trans">
-            <div v-show="visible" class="sw-dialog__container">
+            <div v-show="visible" class="sw-dialog__container" :style="containerStyle">
               <header v-if="showHeader" class="sw-dialog__header">
                 <div class="sw-dialog__header-before">
                   <slot name="headerBefore" />
