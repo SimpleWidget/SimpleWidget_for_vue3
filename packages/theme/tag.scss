@@ -1,3 +1,4 @@
+@use 'sass:map';
 @import './common/base.scss';
 
 $tagSize: (
@@ -71,32 +72,32 @@ $tagSize: (
 
   // 不同尺寸
   @each $item in $tagSize {
-    $name: map-get($item, name);
+    $name: map.get($item, name);
     &.sw-tag-#{$name} {
-      height: map-get($item, height);
-      font-size: map-get($item, fontSize);
-      padding: map-get($item, padding);
+      height: map.get($item, height);
+      font-size: map.get($item, fontSize);
+      padding: map.get($item, padding);
     }
   }
 
   // 不同类型
   @each $item in $allTypeColorList {
-    $name: map-get($item, name);
+    $name: map.get($item, name);
     &.sw-tag-#{$name} {
-      background: map-get($item, default);
-      color: map-get($item, defaultTextColor);
+      background: map.get($item, default);
+      color: map.get($item, defaultTextColor);
 
       // 简约模式
       &.sw-tag-simple {
-        background: map-get($item, light);
-        color: map-get($item, default);
-        border-color: map-get($item, default);
+        background: map.get($item, light);
+        color: map.get($item, default);
+        border-color: map.get($item, default);
       }
 
       // 线性模式
       &.sw-tag-line {
         background: transparent;
-        color: map-get($item, default);
+        color: map.get($item, default);
       }
     }
   }

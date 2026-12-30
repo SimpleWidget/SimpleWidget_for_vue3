@@ -1,0 +1,21 @@
+/*
+ * SimpleWidget 全局样式入口
+ *
+ * 这里只放置「必须全局生效」的样式:
+ * 1. 图标字体(@font-face) —— 全项目只声明一次, 避免重复注入;
+ * 2. 图标类名 —— 需要作用在用户自己书写的 <i class="sw-icon-xx"> 上。
+ *
+ * 组件自身的样式仍然放在各自的主题文件中, 由组件以 scoped 方式引入。
+ */
+
+// 图标类名
+@import './icon.scss';
+
+// 图标字体: 只声明一次
+@font-face {
+  font-family: 'sw-icons';
+  src: url('./font/sw-icons.woff') format('woff'), url('./font/sw-icons.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: auto;
+}

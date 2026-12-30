@@ -1,0 +1,10 @@
+@import './common/base.scss';
+
+.sw-watermark {
+  // 水印颜色由主题变量驱动, 也可以通过 color 属性覆盖
+  --sw-watermark-color: #{rgba($fontDefault, 0.1)};
+
+  width: 100%;
+  min-height: 200px;
+  position: relative;
+}

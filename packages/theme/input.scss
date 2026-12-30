@@ -1,18 +1,19 @@
+@use 'sass:map';
 @import './common/base.scss';
 
 $inputSize: (
   (name: 'large',
     height: $large,
-    fontSize: 15px),
+    fontSize: $fontSizeLarge),
   (name: 'middle',
     height: $middle,
-    fontSize: 14px),
+    fontSize: $fontSizeMiddle),
   (name: 'small',
     height: $small,
-    fontSize: 13px),
+    fontSize: $fontSizeSmall),
   (name: 'mini',
     height: $mini,
-    fontSize: 12px)
+    fontSize: $fontSizeMini)
 );
 
 .sw-input {
@@ -122,10 +123,10 @@ $inputSize: (
 
   // 不同尺寸
   @each $item in $inputSize {
-    $name: map-get($item, name);
+    $name: map.get($item, name);
     &.sw-input-#{$name} {
-      height: map-get($item, height);
-      font-size: map-get($item, fontSize);
+      height: map.get($item, height);
+      font-size: map.get($item, fontSize);
 
       .sw-input__wrapper {
         height: 100%;

@@ -1,18 +1,19 @@
+@use 'sass:map';
 @import './common/base.scss';
 
 $inputNumberSize: (
   (name: 'large',
     height: $large,
-    fontSize: 15px),
+    fontSize: $fontSizeLarge),
   (name: 'middle',
     height: $middle,
-    fontSize: 14px),
+    fontSize: $fontSizeMiddle),
   (name: 'small',
     height: $small,
-    fontSize: 13px),
+    fontSize: $fontSizeSmall),
   (name: 'mini',
     height: $mini,
-    fontSize: 12px)
+    fontSize: $fontSizeMini)
 );
 
 .sw-input-number {
@@ -53,7 +54,7 @@ $inputNumberSize: (
     transition: all 0.2s;
 
     &:hover:not(:disabled) {
-      background: darken($lightDefault, 5%);
+      background: $activeDefault;
     }
 
     &:disabled {
@@ -71,13 +72,13 @@ $inputNumberSize: (
   }
 
   @each $item in $inputNumberSize {
-    $name: map-get($item, name);
+    $name: map.get($item, name);
     &--#{$name} {
-      height: map-get($item, height);
+      height: map.get($item, height);
 
       .sw-input-number__decrease,
       .sw-input-number__increase {
-        font-size: map-get($item, fontSize);
+        font-size: map.get($item, fontSize);
       }
     }
   }

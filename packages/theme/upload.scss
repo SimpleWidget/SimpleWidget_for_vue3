@@ -22,6 +22,12 @@
     &:hover {
       border-color: #2d5af1;
     }
+
+    // 已达到上传上限
+    &--disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
   }
 
   &__icon {
@@ -32,6 +38,12 @@
   &__tip {
     font-size: 12px;
     color: #999;
+  }
+
+  // 超出数量限制时的提示
+  &__message {
+    font-size: 12px;
+    color: #ff0200;
   }
 
   &__list {

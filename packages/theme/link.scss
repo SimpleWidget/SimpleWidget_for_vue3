@@ -7,27 +7,27 @@
 
   &--primary {
     color: $primary;
-    &:hover { color: darken($primary, 10%); }
+    &:hover { color: $activePrimary; }
   }
 
   &--success {
     color: $success;
-    &:hover { color: darken($success, 10%); }
+    &:hover { color: $activeSuccess; }
   }
 
   &--warning {
     color: $warning;
-    &:hover { color: darken($warning, 10%); }
+    &:hover { color: $activeWarning; }
   }
 
   &--danger {
     color: $danger;
-    &:hover { color: darken($danger, 10%); }
+    &:hover { color: $activeDanger; }
   }
 
   &--info {
     color: $info;
-    &:hover { color: darken($info, 10%); }
+    &:hover { color: $activeInfo; }
   }
 
   &--underline-always {

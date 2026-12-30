@@ -1,0 +1,8 @@
+@import './common/base.scss';
+
+.sw-count-down {
+  display: inline-block;
+  font-size: 14px;
+  color: $fontDefault;
+  font-variant-numeric: tabular-nums;
+}

@@ -28,7 +28,7 @@
     }
 
     &:hover:not(:focus):not(:disabled) {
-      border-color: darken($default, 10%);
+      border-color: $activeDefault;
     }
   }
 
