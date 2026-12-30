@@ -331,3 +331,20 @@ describe('SMenu', () => {
     expect(wrapper.emitted('select')).toBeUndefined();
   });
 });
+
+describe('URL sanitising', () => {
+  it('blocks javascript: urls on SLink', () => {
+    const wrapper = mount(SLink, { props: { href: 'javascript:alert(1)' } });
+    expect(wrapper.find('a').attributes('href')).toBeUndefined();
+  });
+
+  it('blocks javascript: urls on SBreadcrumbItem', () => {
+    const wrapper = mount(SBreadcrumbItem, { props: { to: 'javascript:alert(1)' } });
+    expect(wrapper.find('a').exists()).toBe(false);
+  });
+
+  it('keeps normal urls', () => {
+    const wrapper = mount(SLink, { props: { href: 'https://vuejs.org' } });
+    expect(wrapper.find('a').attributes('href')).toBe('https://vuejs.org');
+  });
+});

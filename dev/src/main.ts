@@ -57,6 +57,12 @@ import { SBackTop } from '../../packages/base/back-top/index';
 import { SWatermark } from '../../packages/base/watermark/index';
 import { SInfiniteScrolling } from '../../packages/base/infinite-scrolling/index';
 import { SImagePreview } from '../../packages/base/image-preview/index';
+import { SSkeleton } from '../../packages/base/skeleton/index';
+import { SMenu } from '../../packages/base/menu/index';
+import { SMenuItem } from '../../packages/base/menu-item/index';
+import { STree } from '../../packages/base/tree/index';
+import { STreeNode } from '../../packages/base/tree-node/index';
+import { SCalendar } from '../../packages/base/calendar/index';
 
 const app = createApp(App);
 
@@ -112,6 +118,12 @@ app.use(SBackTop as any);
 app.use(SWatermark as any);
 app.use(SInfiniteScrolling as any);
 app.use(SImagePreview as any);
+app.use(SSkeleton as any);
+app.use(SMenu as any);
+app.use(SMenuItem as any);
+app.use(STree as any);
+app.use(STreeNode as any);
+app.use(SCalendar as any);
 (app as any).showMessage = showMessage;
 (app as any).showNotification = showNotification;
 (app as any).showConfirmBox = showConfirmBox;

@@ -1,5 +1,6 @@
 <script lang="ts" setup>
 import { computed } from 'vue';
+import { safeUrl } from '../../utils/url';
 
 export type LinkType = 'primary' | 'success' | 'warning' | 'danger' | 'info';
 export type LinkUnderline = 'always' | 'hover' | 'never';
@@ -17,6 +18,9 @@ const props = withDefaults(defineProps<LinkProps>(), {
   disabled: false,
 });
 
+/** 过滤掉 javascript: 之类的链接 */
+const linkHref = computed(() => (props.disabled ? undefined : safeUrl(props.href)));
+
 const classes = computed(() => [
   `sw-link--${props.type}`,
   `sw-link--underline-${props.underline}`,
@@ -25,7 +29,7 @@ const classes = computed(() => [
 </script>
 
 <template>
-  <a class="sw-link" :class="classes" :href="disabled ? undefined : href">
+  <a class="sw-link" :class="classes" :href="linkHref">
     <slot />
   </a>
 </template>
