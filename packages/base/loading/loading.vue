@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 
-interface LoadingProps {
+export interface LoadingProps {
   visible?: boolean;
   text?: string;
   color?: string;

@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { ref, computed } from 'vue';
 
-interface CalendarProps {
+export interface CalendarProps {
   value?: Date;
 }
 
@@ -85,7 +85,7 @@ const nextMonth = () => {
         :class="{
           'sw-calendar__day--other': d === null,
           'sw-calendar__day--today': isToday(d),
-          'sw-calendar__day--selected': isSelected(d)
+          'sw-calendar__day--selected': isSelected(d),
         }"
         @click="selectDay(d)"
       >

@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { computed, inject } from 'vue';
 
-interface RadioProps {
+export interface RadioProps {
   modelValue?: string | number;
   label?: string | number;
   disabled?: boolean;
@@ -20,7 +20,7 @@ const emit = defineEmits<{
 const parentInject = inject<{ modelValue: string | number; disabled?: boolean } | null>('radioGroup', null);
 
 const keyword = computed({
-  get: () => (parentInject?.modelValue) ?? props.modelValue,
+  get: () => parentInject?.modelValue ?? props.modelValue,
   set: (val) => {
     if (!parentInject) {
       emit('update:modelValue', val as string | number);
@@ -30,7 +30,7 @@ const keyword = computed({
 });
 
 const isActive = computed(() => keyword.value === props.label);
-const isDisabled = computed(() => props.disabled || !!(parentInject?.disabled));
+const isDisabled = computed(() => props.disabled || !!parentInject?.disabled);
 
 const classes = computed(() => ({
   'sw-radio--checked': isActive.value,

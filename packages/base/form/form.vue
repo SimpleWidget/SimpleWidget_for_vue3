@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { provide, reactive, toRefs } from 'vue';
 
-interface FormProps {
+export interface FormProps {
   model?: Record<string, any>;
   labelWidth?: string | number;
   labelPosition?: 'left' | 'top';

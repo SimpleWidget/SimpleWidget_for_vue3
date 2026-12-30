@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { ref } from 'vue';
 
-interface ImagePreviewProps {
+export interface ImagePreviewProps {
   src?: string;
 }
 
@@ -20,7 +20,7 @@ const close = () => {
 
 <template>
   <div class="sw-image-preview">
-    <img v-if="src" :src="src" alt="" @click="open" style="cursor: pointer;" />
+    <img v-if="src" :src="src" alt="" style="cursor: pointer" @click="open" />
     <teleport to="body">
       <div v-if="isShow" class="sw-image-preview__mask" @click="close">
         <div class="sw-image-preview__content">

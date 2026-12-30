@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { computed } from 'vue';
 
-interface DividerProps {
+export interface DividerProps {
   direction?: 'horizontal' | 'vertical';
   color?: string;
 }

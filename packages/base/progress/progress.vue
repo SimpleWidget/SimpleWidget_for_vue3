@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { computed } from 'vue';
 
-interface ProgressProps {
+export interface ProgressProps {
   percentage?: number;
   type?: 'default' | 'primary' | 'success' | 'danger' | 'warning' | 'info';
   height?: string | number;
@@ -32,14 +32,8 @@ const classes = computed(() => ({
 
 <template>
   <div :class="classes">
-    <div
-      class="sw-progress__container"
-      :style="{ height: typeof height === 'number' ? `${height}px` : height }"
-    >
-      <div
-        class="sw-progress__bar"
-        :style="{ width: `${clampedPercentage}%` }"
-      />
+    <div class="sw-progress__container" :style="{ height: typeof height === 'number' ? `${height}px` : height }">
+      <div class="sw-progress__bar" :style="{ width: `${clampedPercentage}%` }" />
     </div>
     <span v-if="showText" class="sw-progress__text">{{ clampedPercentage }}%</span>
   </div>

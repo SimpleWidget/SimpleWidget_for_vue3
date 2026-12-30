@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-interface BreadcrumbItemProps {
+export interface BreadcrumbItemProps {
   to?: string;
 }
 

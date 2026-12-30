@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { inject, computed } from 'vue';
 
-interface FormItemProps {
+export interface FormItemProps {
   label?: string;
   prop?: string;
 }

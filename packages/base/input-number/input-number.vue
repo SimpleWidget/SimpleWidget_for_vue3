@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { computed } from 'vue';
 
-interface InputNumberProps {
+export interface InputNumberProps {
   modelValue?: number;
   min?: number;
   max?: number;
@@ -59,15 +59,9 @@ function handleInput(e: Event) {
 
 <template>
   <div class="sw-input-number" :class="classes">
-    <button class="sw-input-number__decrease" @click="decrease" :disabled="disabled">-</button>
-    <input
-      class="sw-input-number__input"
-      type="number"
-      :value="modelValue"
-      :disabled="disabled"
-      @input="handleInput"
-    />
-    <button class="sw-input-number__increase" @click="increase" :disabled="disabled">+</button>
+    <button class="sw-input-number__decrease" :disabled="disabled" @click="decrease">-</button>
+    <input class="sw-input-number__input" type="number" :value="modelValue" :disabled="disabled" @input="handleInput" />
+    <button class="sw-input-number__increase" :disabled="disabled" @click="increase">+</button>
   </div>
 </template>
 

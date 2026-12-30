@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { computed } from 'vue';
 
-interface LayoutProps {
+export interface LayoutProps {
   direction?: 'horizontal' | 'vertical';
 }
 

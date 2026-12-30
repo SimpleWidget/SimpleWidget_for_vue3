@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { ref, provide, onMounted, computed } from 'vue';
 
-interface StepsProps {
+export interface StepsProps {
   current?: number;
 }
 

@@ -17,10 +17,10 @@
 <script lang="ts" setup>
 import { computed, ref, watch } from 'vue';
 
-type TooltipPosition = 'top' | 'bottom' | 'right' | 'left';
-type TooltipState = 'hover' | 'active' | 'always';
+export type TooltipPosition = 'top' | 'bottom' | 'right' | 'left';
+export type TooltipState = 'hover' | 'active' | 'always';
 
-interface TooltipProps {
+export interface TooltipProps {
   content?: string | number;
   position?: TooltipPosition;
   disabled?: boolean;
@@ -81,7 +81,7 @@ watch(
       visible.value = false;
     }
   },
-  { immediate: true }
+  { immediate: true },
 );
 </script>
 

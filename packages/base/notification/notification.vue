@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { computed, ref, onMounted, onBeforeUnmount } from 'vue';
 
-interface NotificationProps {
+export interface NotificationProps {
   title?: string;
   message?: string;
   type?: 'default' | 'primary' | 'success' | 'danger' | 'warning';
@@ -66,17 +66,8 @@ const classes = computed(() => ({
 </script>
 
 <template>
-  <transition
-    mode="out-in"
-    appear
-    :name="`sw-notification-fade${isRight ? '-right' : '-left'}`"
-  >
-    <div
-      v-show="visible"
-      :class="classes"
-      @mouseenter="clearTimer"
-      @mouseleave="startTimer"
-    >
+  <transition mode="out-in" appear :name="`sw-notification-fade${isRight ? '-right' : '-left'}`">
+    <div v-show="visible" :class="classes" @mouseenter="clearTimer" @mouseleave="startTimer">
       <div class="sw-notification__content">
         <h3 v-if="title" class="sw-notification__title">{{ title }}</h3>
         <div class="sw-notification__message">{{ message }}</div>

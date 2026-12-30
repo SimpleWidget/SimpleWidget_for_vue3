@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { inject, computed } from 'vue';
 
-interface MenuItemProps {
+export interface MenuItemProps {
   index?: string;
   disabled?: boolean;
 }
