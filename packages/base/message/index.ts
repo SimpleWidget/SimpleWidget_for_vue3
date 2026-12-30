@@ -1,7 +1,8 @@
 import { createVNode, createApp, ref } from 'vue';
 import SMessage from './message.vue';
+import type { App } from 'vue';
 
-SMessage.install = function (app) {
+SMessage.install = function (app: App) {
   app.component('SMessage', SMessage);
 };
 

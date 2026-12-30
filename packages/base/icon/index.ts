@@ -7,8 +7,9 @@
  * @Description:
  */
 import SIcon from './icon.vue';
+import type { App } from 'vue';
 
-SIcon.install = function (app) {
+SIcon.install = function (app: App) {
   app.component('SIcon', SIcon);
 };
 

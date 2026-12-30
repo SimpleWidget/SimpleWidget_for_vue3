@@ -1,6 +1,7 @@
 import SLoading from './loading.vue';
+import type { App } from 'vue';
 
-SLoading.install = function (app) {
+SLoading.install = function (app: App) {
   app.component('SLoading', SLoading);
 };
 

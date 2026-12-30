@@ -1,7 +1,8 @@
 import { createVNode, createApp, ref } from 'vue';
 import SNotification from './notification.vue';
+import type { App } from 'vue';
 
-SNotification.install = function (app) {
+SNotification.install = function (app: App) {
   app.component('SNotification', SNotification);
 };
 
