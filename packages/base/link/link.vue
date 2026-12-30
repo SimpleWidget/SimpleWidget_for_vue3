@@ -1,10 +1,10 @@
 <script lang="ts" setup>
 import { computed } from 'vue';
 
-type LinkType = 'primary' | 'success' | 'warning' | 'danger' | 'info';
-type LinkUnderline = 'always' | 'hover' | 'never';
+export type LinkType = 'primary' | 'success' | 'warning' | 'danger' | 'info';
+export type LinkUnderline = 'always' | 'hover' | 'never';
 
-interface LinkProps {
+export interface LinkProps {
   type?: LinkType;
   underline?: LinkUnderline;
   disabled?: boolean;
