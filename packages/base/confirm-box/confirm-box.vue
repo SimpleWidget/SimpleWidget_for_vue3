@@ -2,7 +2,7 @@
 import { ref } from 'vue';
 import { SButton } from '../button';
 
-interface ConfirmBoxProps {
+export interface ConfirmBoxProps {
   show?: boolean;
   title?: string;
   content?: string;
@@ -62,11 +62,7 @@ const handleCancel = async () => {
         <div class="sw-confirm-box__container">
           <div class="sw-confirm-box__header">
             <div class="sw-confirm-box__title">{{ title }}</div>
-            <span
-              class="sw-confirm-box__close"
-              :style="{ opacity: isLoading ? 0.5 : 1 }"
-              @click="handleClose"
-            >✕</span>
+            <span class="sw-confirm-box__close" :style="{ opacity: isLoading ? 0.5 : 1 }" @click="handleClose">✕</span>
           </div>
           <div class="sw-confirm-box__body">{{ content }}</div>
           <div class="sw-confirm-box__footer">

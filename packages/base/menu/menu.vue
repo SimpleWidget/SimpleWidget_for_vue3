@@ -1,7 +1,7 @@
 <script lang="ts" setup>
-import { computed, provide } from 'vue';
+import { ref, watch, provide } from 'vue';
 
-interface MenuProps {
+export interface MenuProps {
   mode?: 'horizontal' | 'vertical';
   defaultActive?: string;
 }
@@ -15,9 +15,19 @@ const emit = defineEmits<{
   (e: 'select', index: string): void;
 }>();
 
-const activeIndex = computed(() => props.defaultActive);
+/** 当前高亮的菜单项 index, 由 handleSelect 更新 */
+const activeIndex = ref<string>(props.defaultActive);
+
+// defaultActive 变化时重新同步高亮项
+watch(
+  () => props.defaultActive,
+  (val) => {
+    activeIndex.value = val;
+  },
+);
 
 const handleSelect = (index: string) => {
+  activeIndex.value = index;
   emit('select', index);
 };
 

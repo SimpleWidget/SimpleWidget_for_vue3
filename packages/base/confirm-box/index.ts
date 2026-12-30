@@ -1,7 +1,8 @@
 import { createVNode, createApp, h, ref } from 'vue';
 import SConfirmBox from './confirm-box.vue';
+import type { App } from 'vue';
 
-SConfirmBox.install = function (app) {
+SConfirmBox.install = function (app: App) {
   app.component('SConfirmBox', SConfirmBox);
 };
 

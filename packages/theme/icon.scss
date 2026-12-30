@@ -1,12 +1,4 @@
 // element-icons
-@font-face {
-  font-family: 'sw-icons';
-  src: url('../font/sw-icons.woff') format('woff'), url('../font/sw-icons.ttf') format('truetype');
-  font-weight: normal;
-  font-style: normal;
-  font-display: 'auto';
-}
-
 [class^='sw-icon-'],
 [class*=' sw-icon-'] {
   font-family: 'sw-icons' !important;

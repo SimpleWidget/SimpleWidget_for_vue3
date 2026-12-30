@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { computed } from 'vue';
 
-interface BoxProps {
+export interface BoxProps {
   padding?: string | number;
   margin?: string | number;
   border?: boolean;

@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { ref } from 'vue';
 
-interface CardProps {
+export interface CardProps {
   title?: string;
   round?: boolean;
   padding?: string | number;

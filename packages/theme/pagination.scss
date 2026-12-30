@@ -61,6 +61,26 @@
     width: 80px;
   }
 
+  // 每页条数选择器
+  &__size {
+    height: 32px;
+    padding: 0 8px;
+    border: 1px solid #dcdfe6;
+    border-radius: 4px;
+    background: #fff;
+    color: #666;
+    font-size: 14px;
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.2s;
+
+    &:hover,
+    &:focus {
+      border-color: #2d5af1;
+      color: #2d5af1;
+    }
+  }
+
   &__total {
     margin-left: 12px;
     font-size: 14px;

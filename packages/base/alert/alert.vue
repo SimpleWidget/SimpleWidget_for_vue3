@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { computed, ref } from 'vue';
 
-interface AlertProps {
+export interface AlertProps {
   type?: 'default' | 'primary' | 'success' | 'danger' | 'warning' | 'info';
   title?: string;
   close?: boolean;

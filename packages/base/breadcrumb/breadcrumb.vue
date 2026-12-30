@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-interface BreadcrumbProps {
+export interface BreadcrumbProps {
   separator?: string;
 }
 

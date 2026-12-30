@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { ref, computed } from 'vue';
 
-interface ImageProps {
+export interface ImageProps {
   src?: string;
   alt?: string;
   width?: string | number;
@@ -31,17 +31,26 @@ const handleError = () => {
 const classes = computed(() => ({
   'sw-image': true,
   'sw-image--block': props.block,
+  'sw-image--loaded': isLoaded.value,
   'sw-image--round': props.round,
   [`sw-image--fit-${props.fit}`]: true,
 }));
 </script>
 
 <template>
-  <div :class="classes" :style="{ width: width ? (typeof width === 'number' ? `${width}px` : width) : undefined, height: height ? (typeof height === 'number' ? `${height}px` : height) : undefined }">
+  <div
+    :class="classes"
+    :style="{
+      width: width ? (typeof width === 'number' ? `${width}px` : width) : undefined,
+      height: height ? (typeof height === 'number' ? `${height}px` : height) : undefined,
+    }"
+  >
     <img
       v-if="!hasError"
+      class="sw-image__img"
       :src="src"
       :alt="alt"
+      :style="{ objectFit: fit }"
       @load="handleLoad"
       @error="handleError"
     />

@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { computed, ref, onMounted, onBeforeUnmount } from 'vue';
 
-interface MessageProps {
+export interface MessageProps {
   message?: string | object;
   type?: 'default' | 'primary' | 'success' | 'danger' | 'warning';
   close?: boolean;
@@ -63,17 +63,8 @@ const classes = computed(() => ({
 </script>
 
 <template>
-  <transition
-    mode="out-in"
-    appear
-    :name="'sw-message-fade-' + (placement?.includes('bottom') ? 'bottom' : 'top')"
-  >
-    <div
-      v-show="visible"
-      :class="classes"
-      @mouseenter="clearTimer"
-      @mouseleave="startTimer"
-    >
+  <transition mode="out-in" appear :name="'sw-message-fade-' + (placement?.includes('bottom') ? 'bottom' : 'top')">
+    <div v-show="visible" :class="classes" @mouseenter="clearTimer" @mouseleave="startTimer">
       <div class="sw-message__text">{{ message }}</div>
       <span v-if="close" class="sw-message__close" @click="handleClose">✕</span>
     </div>

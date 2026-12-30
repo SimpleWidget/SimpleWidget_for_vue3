@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { computed, inject } from 'vue';
 
-interface RadioProps {
+export interface RadioProps {
   modelValue?: string | number;
   label?: string | number;
   disabled?: boolean;
@@ -17,10 +17,14 @@ const emit = defineEmits<{
   (e: 'change', value: string | number): void;
 }>();
 
-const parentInject = inject<{ modelValue: string | number; disabled?: boolean } | null>('radioGroup', null);
+const parentInject = inject<{
+  modelValue: string | number;
+  disabled?: boolean;
+  setChange?: (val: string | number) => void;
+} | null>('radioGroup', null);
 
 const keyword = computed({
-  get: () => (parentInject?.modelValue) ?? props.modelValue,
+  get: () => parentInject?.modelValue ?? props.modelValue,
   set: (val) => {
     if (!parentInject) {
       emit('update:modelValue', val as string | number);
@@ -30,7 +34,7 @@ const keyword = computed({
 });
 
 const isActive = computed(() => keyword.value === props.label);
-const isDisabled = computed(() => props.disabled || !!(parentInject?.disabled));
+const isDisabled = computed(() => props.disabled || !!parentInject?.disabled);
 
 const classes = computed(() => ({
   'sw-radio--checked': isActive.value,
@@ -40,7 +44,11 @@ const classes = computed(() => ({
 
 function handleChange(e: Event) {
   const target = e.target as HTMLInputElement;
-  if (target.checked) {
+  if (!target.checked) return;
+  // 在 RadioGroup 中, 由分组统一抛出 update:modelValue / change
+  if (parentInject?.setChange) {
+    parentInject.setChange(props.label as string | number);
+  } else {
     emit('update:modelValue', props.label as string | number);
     emit('change', props.label as string | number);
   }

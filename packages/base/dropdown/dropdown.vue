@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { ref } from 'vue';
 
-interface DropdownProps {
+export interface DropdownProps {
   trigger?: 'hover' | 'click';
 }
 
@@ -35,12 +35,7 @@ const close = () => {
 </script>
 
 <template>
-  <div
-    class="sw-dropdown"
-    :class="{ 'sw-dropdown--show': isShow }"
-    @mouseenter="handleMouseEnter"
-    @mouseleave="handleMouseLeave"
-  >
+  <div class="sw-dropdown" :class="{ 'sw-dropdown--show': isShow }" @mouseenter="handleMouseEnter" @mouseleave="handleMouseLeave">
     <div class="sw-dropdown__trigger" @click="handleClick">
       <slot name="trigger" />
     </div>

@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-interface EmptyProps {
+export interface EmptyProps {
   content?: string;
   imageSize?: string | number;
 }

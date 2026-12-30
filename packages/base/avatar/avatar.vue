@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { ref, computed } from 'vue';
 
-interface AvatarProps {
+export interface AvatarProps {
   src?: string;
   alt?: string;
   size?: 'large' | 'middle' | 'small' | 'mini' | number;
@@ -38,6 +38,7 @@ const classes = computed(() => ({
   'sw-avatar': true,
   [`sw-avatar--${props.size}`]: typeof props.size === 'string',
   'sw-avatar--round': props.round,
+  'sw-avatar--loaded': isLoaded.value,
   [`sw-avatar--fit-${props.fit}`]: true,
 }));
 </script>

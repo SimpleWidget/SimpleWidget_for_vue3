@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { ref, provide, computed } from 'vue';
 
-interface TabsProps {
+export interface TabsProps {
   modelValue?: string | number;
 }
 

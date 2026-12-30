@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { inject, computed } from 'vue';
 
-interface TabItemProps {
+export interface TabItemProps {
   label: string;
   name?: string | number;
 }
@@ -23,10 +23,7 @@ const handleClick = () => {
 </script>
 
 <template>
-  <div
-    :class="['sw-tabs__nav-item', { 'sw-tabs__nav-item--active': isActive }]"
-    @click="handleClick"
-  >
+  <div :class="['sw-tabs__nav-item', { 'sw-tabs__nav-item--active': isActive }]" @click="handleClick">
     {{ label }}
   </div>
   <div v-if="isActive" class="sw-tabs__panel sw-tabs__panel--active">

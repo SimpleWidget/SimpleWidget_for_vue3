@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { computed, ref, watch } from 'vue';
 
-interface TableColumn {
+export interface TableColumn {
   key?: string;
   title: string;
   width?: string | number;
@@ -11,7 +11,7 @@ interface TableColumn {
   render?: (row: Record<string, any>, column: TableColumn, index: number) => any;
 }
 
-interface TableProps {
+export interface TableProps {
   data?: Record<string, any>[];
   columns?: TableColumn[];
   align?: 'left' | 'center' | 'right';
@@ -42,21 +42,25 @@ const emit = defineEmits<{
 
 const formatData = ref<Record<string, any>[]>([]);
 
-watch(() => props.data, () => {
-  if (props.select) {
-    formatData.value = props.data.map(item => ({ ...item, _select: false }));
-  } else {
-    formatData.value = [...props.data];
-  }
-}, { immediate: true });
+watch(
+  () => props.data,
+  () => {
+    if (props.select) {
+      formatData.value = props.data.map((item) => ({ ...item, _select: false }));
+    } else {
+      formatData.value = [...props.data];
+    }
+  },
+  { immediate: true },
+);
 
 const isSelectAll = computed(() => {
   if (!formatData.value.length) return false;
-  return formatData.value.every(item => item._select);
+  return formatData.value.every((item) => item._select);
 });
 
 const handleSelectAll = (checked: boolean) => {
-  formatData.value.forEach(item => {
+  formatData.value.forEach((item) => {
     item._select = checked;
   });
   emitSelectedRows();
@@ -68,7 +72,7 @@ const handleRowSelect = (row: Record<string, any>) => {
 };
 
 const emitSelectedRows = () => {
-  const selected = formatData.value.filter(item => item._select);
+  const selected = formatData.value.filter((item) => item._select);
   emit('select', selected);
 };
 
@@ -104,16 +108,15 @@ const getCellStyle = (column: TableColumn) => {
 <template>
   <div class="sw-table" :class="tableClasses">
     <div class="sw-table__container" :class="{ 'sw-table__container--scroll': hasScroll }">
-      <div class="sw-table__wrapper" :style="{ height: height ? `${height}px` : undefined, maxHeight: maxHeight ? `${maxHeight}px` : undefined }">
+      <div
+        class="sw-table__wrapper"
+        :style="{ height: height ? `${height}px` : undefined, maxHeight: maxHeight ? `${maxHeight}px` : undefined }"
+      >
         <table class="sw-table__table">
           <colgroup>
             <col v-if="select" width="50" />
             <col v-if="num" width="60" />
-            <col
-              v-for="(column, index) in columns"
-              :key="index"
-              :width="column.width"
-            />
+            <col v-for="(column, index) in columns" :key="index" :width="column.width" />
           </colgroup>
 
           <thead class="sw-table__head">
@@ -146,7 +149,7 @@ const getCellStyle = (column: TableColumn) => {
               class="sw-table__row"
               :class="{
                 'sw-table__row--selected': item._select,
-                'sw-table__row--stripe': stripe && m % 2 === 1
+                'sw-table__row--stripe': stripe && m % 2 === 1,
               }"
               @click="handleRowClick(item, m)"
             >
@@ -154,12 +157,7 @@ const getCellStyle = (column: TableColumn) => {
                 <input type="checkbox" :checked="item._select" @change="handleRowSelect(item)" />
               </td>
               <td v-if="num" class="sw-table__td sw-table__td--num">{{ m + 1 }}</td>
-              <td
-                v-for="(column, i) in columns"
-                :key="i"
-                class="sw-table__td"
-                :style="getCellStyle(column)"
-              >
+              <td v-for="(column, i) in columns" :key="i" class="sw-table__td" :style="getCellStyle(column)">
                 <template v-if="column.render">
                   {{ column.render(item, column, m) }}
                 </template>

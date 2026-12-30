@@ -1,22 +1,23 @@
+@use 'sass:map';
 @import './common/base.scss';
 
 // 不同大小
 $buttonSize: (
   (name: 'large',
     height: $large,
-    fontSize: 15px,
+    fontSize: $fontSizeLarge,
     padding: 30px),
   (name: 'middle',
     height: $middle,
-    fontSize: 14px,
+    fontSize: $fontSizeMiddle,
     padding: 25px),
   (name: 'small',
     height: $small,
-    fontSize: 13px,
+    fontSize: $fontSizeSmall,
     padding: 20px),
   (name: 'mini',
     height: $mini,
-    fontSize: 12px,
+    fontSize: $fontSizeMini,
     padding: 15px)
 );
 
@@ -45,24 +46,24 @@ $buttonSize: (
   // 不同尺寸
   @for $list from 1 to (length($buttonSize) + 1) {
     $item: nth($buttonSize, $list); // 获取数组中第i项的值
-    &.sw-button-#{map-get($item, name)} {
-      height: map-get($item, height);
-      padding: 0 map-get($item, padding);
-      line-height: map-get($item, height);
-      font-size: map-get($item, fontSize);
+    &.sw-button-#{map.get($item, name)} {
+      height: map.get($item, height);
+      padding: 0 map.get($item, padding);
+      line-height: map.get($item, height);
+      font-size: map.get($item, fontSize);
     }
   }
   @for $list from 1 to (length($allTypeColorList) + 1) {
     $item: nth($allTypeColorList, $list); // 获取数组中第i项的值
     // 不同类型
-    &.sw-button-#{map-get($item, name)} {
-      background: map-get($item, default);
-      color: map-get($item, defaultTextColor);
+    &.sw-button-#{map.get($item, name)} {
+      background: map.get($item, default);
+      color: map.get($item, defaultTextColor);
       &:hover {
-        background: map-get($item, defaultHover);
+        background: map.get($item, defaultHover);
       }
       &:active {
-        background: map-get($item, defaultActive);
+        background: map.get($item, defaultActive);
       }
       // 禁用状态
       &.sw-button-disabled {
@@ -80,18 +81,18 @@ $buttonSize: (
     // 文字按钮
     &.sw-button-text {
       background: none;
-      color: map-get($item, lightTextColor);
+      color: map.get($item, lightTextColor);
       &:hover {
         background: $default;
       }
       &:active {
-        background: darken($default, 5%);
+        background: $activeDefault;
       }
       // 文字按钮禁用状态
       &.sw-button-disabled:hover {
         background: #fff;
-        color: map-get($item, lightTextColor);
-        border: 1px solid map-get($item, lightTextColor);
+        color: map.get($item, lightTextColor);
+        border: 1px solid map.get($item, lightTextColor);
         opacity: 0.5;
         cursor: not-allowed;
       }

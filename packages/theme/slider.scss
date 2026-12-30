@@ -37,8 +37,23 @@
     cursor: pointer;
     transition: transform 0.2s;
     box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+    // 防止触摸拖动时页面跟着滚动
+    touch-action: none;
+    user-select: none;
 
     &:hover {
+      transform: translate(-50%, -50%) scale(1.1);
+    }
+  }
+
+  // 拖动中禁用过渡, 让滑块跟手
+  &--dragging {
+    .sw-slider__fill {
+      transition: none;
+    }
+
+    .sw-slider__thumb {
+      transition: none;
       transform: translate(-50%, -50%) scale(1.1);
     }
   }

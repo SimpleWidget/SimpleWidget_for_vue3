@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { computed } from 'vue';
 
-interface TextareaProps {
+export interface TextareaProps {
   modelValue?: string;
   placeholder?: string;
   disabled?: boolean;
@@ -55,9 +55,7 @@ function handleBlur(e: FocusEvent) {
       @focus="handleFocus"
       @blur="handleBlur"
     />
-    <span v-if="showCount && maxlength" class="sw-textarea__count">
-      {{ modelValue.length }} / {{ maxlength }}
-    </span>
+    <span v-if="showCount && maxlength" class="sw-textarea__count"> {{ modelValue.length }} / {{ maxlength }} </span>
   </div>
 </template>
 

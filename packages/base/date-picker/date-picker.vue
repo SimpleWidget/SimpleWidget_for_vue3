@@ -2,7 +2,7 @@
 import { ref, computed } from 'vue';
 import { SInput } from '../input';
 
-interface DatePickerProps {
+export interface DatePickerProps {
   modelValue?: string;
   placeholder?: string;
 }
@@ -92,11 +92,7 @@ const toggleCalendar = () => {
       </div>
       <div class="sw-date-picker__days">
         <template v-for="(day, index) in calendarDays" :key="index">
-          <div
-            v-if="day !== null"
-            class="sw-date-picker__day"
-            @click="handleDayClick(day)"
-          >
+          <div v-if="day !== null" class="sw-date-picker__day" @click="handleDayClick(day)">
             {{ day }}
           </div>
           <div v-else class="sw-date-picker__day sw-date-picker__day--other" />

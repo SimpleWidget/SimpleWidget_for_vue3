@@ -1,6 +1,7 @@
 import SMenuItem from './menu-item.vue';
+import type { App } from 'vue';
 
-SMenuItem.install = function (app) {
+SMenuItem.install = function (app: App) {
   app.component('SMenuItem', SMenuItem);
 };
 

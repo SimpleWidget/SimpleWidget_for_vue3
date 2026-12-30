@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { ref, onMounted, onBeforeUnmount } from 'vue';
 
-interface CountDownProps {
+export interface CountDownProps {
   time?: number;
   format?: string;
   autoStart?: boolean;
@@ -81,3 +81,7 @@ defineExpose({ start, stop, reset });
     <slot>{{ formatTime(currentTime) }}</slot>
   </div>
 </template>
+
+<style lang="scss" scoped>
+@import '../../theme/count-down.scss';
+</style>

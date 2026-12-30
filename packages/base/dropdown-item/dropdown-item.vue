@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-interface DropdownItemProps {
+export interface DropdownItemProps {
   disabled?: boolean;
 }
 
@@ -17,10 +17,7 @@ const handleClick = () => {
 </script>
 
 <template>
-  <div
-    :class="['sw-dropdown__item', { 'sw-dropdown__item--disabled': disabled }]"
-    @click="!disabled && handleClick()"
-  >
+  <div :class="['sw-dropdown__item', { 'sw-dropdown__item--disabled': disabled }]" @click="!disabled && handleClick()">
     <slot />
   </div>
 </template>

@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { computed } from 'vue';
 
-interface SwitchProps {
+export interface SwitchProps {
   modelValue?: boolean;
   disabled?: boolean;
   activeColor?: string;
@@ -43,12 +43,7 @@ function toggle() {
 </script>
 
 <template>
-  <div
-    class="sw-switch"
-    :class="classes"
-    :style="styles"
-    @click="toggle"
-  >
+  <div class="sw-switch" :class="classes" :style="styles" @click="toggle">
     <span class="sw-switch__core" />
   </div>
 </template>

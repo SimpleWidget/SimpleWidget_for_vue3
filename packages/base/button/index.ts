@@ -7,8 +7,9 @@
  * @Description:
  */
 import SButton from './button.vue';
+import type { App } from 'vue';
 
-SButton.install = function (app) {
+SButton.install = function (app: App) {
   app.component('SButton', SButton);
 };
 

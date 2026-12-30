@@ -1,8 +1,11 @@
 <script lang="ts" setup>
 import { computed, inject, reactive } from 'vue';
 
-interface CheckboxProps {
-  modelValue?: boolean | string[];
+/** Checkbox 在 CheckboxGroup 中作为选项时的取值类型 */
+export type CheckboxValue = string | number;
+
+export interface CheckboxProps {
+  modelValue?: boolean | CheckboxValue[];
   label?: string | number | boolean;
   disabled?: boolean;
   border?: boolean;
@@ -15,19 +18,26 @@ const props = withDefaults(defineProps<CheckboxProps>(), {
 });
 
 const emit = defineEmits<{
-  (e: 'update:modelValue', value: boolean | string[]): void;
-  (e: 'change', value: boolean | string[]): void;
+  (e: 'update:modelValue', value: boolean | CheckboxValue[]): void;
+  (e: 'change', value: boolean | CheckboxValue[]): void;
 }>();
 
 /** 获取父组件注入 */
-const parentInject = inject<{ modelValue: boolean | string[]; disabled?: boolean } | null>('checkboxGroup', null);
+const parentInject = inject<{
+  modelValue: boolean | CheckboxValue[];
+  disabled?: boolean;
+  setChange?: (val: CheckboxValue[]) => void;
+} | null>('checkboxGroup', null);
+
+/** 在 CheckboxGroup 中，label 即为选项值 */
+const groupValue = computed(() => props.label as CheckboxValue);
 
 /** 当前绑定的值 */
 const keyword = computed({
-  get: (): boolean | string[] => {
-    return (parentInject?.modelValue) || props.modelValue;
+  get: (): boolean | CheckboxValue[] => {
+    return parentInject?.modelValue || props.modelValue;
   },
-  set: (val: boolean | string[]): void => {
+  set: (val: boolean | CheckboxValue[]): void => {
     if (!parentInject) {
       emit('update:modelValue', val);
       emit('change', val);
@@ -39,13 +49,13 @@ const keyword = computed({
 const isActive = computed((): boolean => {
   const value = keyword.value;
   if (Array.isArray(value)) {
-    return value.includes(props.label as never);
+    return value.includes(groupValue.value);
   }
   return Boolean(value);
 });
 
 /** 判断是否被禁用 */
-const isDisabled = computed((): boolean => props.disabled || !!(parentInject?.disabled));
+const isDisabled = computed((): boolean => props.disabled || !!parentInject?.disabled);
 
 const classes = computed(() => [
   {
@@ -60,13 +70,20 @@ function handleChange(e: Event) {
   if (parentInject) {
     const arr = [...(Array.isArray(keyword.value) ? keyword.value : [])];
     if (target.checked) {
-      arr.push(props.label);
+      if (!arr.includes(groupValue.value)) {
+        arr.push(groupValue.value);
+      }
     } else {
-      const idx = arr.indexOf(props.label as never);
+      const idx = arr.indexOf(groupValue.value);
       if (idx > -1) arr.splice(idx, 1);
     }
-    emit('update:modelValue', arr);
-    emit('change', arr);
+    // 在 CheckboxGroup 中, 由分组统一抛出 update:modelValue / change
+    if (parentInject.setChange) {
+      parentInject.setChange(arr);
+    } else {
+      emit('update:modelValue', arr);
+      emit('change', arr);
+    }
   } else {
     emit('update:modelValue', target.checked);
     emit('change', target.checked);

@@ -1,3 +1,8 @@
+// 设计 token —— 与 design-tokens/tokens.json 保持一致
+//
+// 这里的每一个值都直接取自 token, 不要从基础色推导(lighten/darken/color.adjust),
+// 推导出来的颜色和 token 声明值并不一致, 会造成各端样式漂移。
+
 // BaseColor
 $default: #f0f0f0;
 $primary: #2d5af1;
@@ -7,20 +12,44 @@ $danger: #ff0200;
 $info: #909399;
 
 // LightColor
-$lightDefault: lighten($default, 3%);
-$lightPrimary: lighten($primary, 37%);
-$lightSuccess: lighten($success, 42%);
-$lightWarning: lighten($warning, 42%);
-$lightDanger: lighten($danger, 42%);
-$lightInfo: lighten($info, 42%);
+$lightDefault: #f9f9f9;
+$lightPrimary: #e8edfd;
+$lightSuccess: #e8f5e6;
+$lightWarning: #fef9e0;
+$lightDanger: #ffe8e8;
+$lightInfo: #e8e8ef;
 
 // FontColor
-$fontDefault: #333;
-$fontPrimary: #fff;
-$fontSuccess: #333;
-$fontWarning: #333;
-$fontDanger: #333;
-$fontInfo: #333;
+$fontDefault: #333333;
+$fontPrimary: #ffffff;
+$fontSuccess: #333333;
+$fontWarning: #333333;
+$fontDanger: #333333;
+$fontInfo: #333333;
+
+// 简约(light)状态下的字体颜色
+$lightTextDefault: #333333;
+$lightTextPrimary: #2d5af1;
+$lightTextSuccess: #52b35e;
+$lightTextWarning: #fcc202;
+$lightTextDanger: #ff0200;
+$lightTextInfo: #909399;
+
+// HoverColor
+$hoverDefault: #e0e0e0;
+$hoverPrimary: #5d80f1;
+$hoverSuccess: #72c773;
+$hoverWarning: #fdd035;
+$hoverDanger: #ff3333;
+$hoverInfo: #a3a3ad;
+
+// ActiveColor
+$activeDefault: #d0d0d0;
+$activePrimary: #2846c9;
+$activeSuccess: #429a4a;
+$activeWarning: #e3b202;
+$activeDanger: #e00200;
+$activeInfo: #7878a1;
 
 // 不同类型的颜色状态
 $allTypeColorList: (
@@ -31,60 +60,60 @@ $allTypeColorList: (
     // 简约状态背景色
     light: $lightDefault,
     // 默认字体颜色
-    defaultTextColor: #333,
+    defaultTextColor: $fontDefault,
     // 简约的字体颜色
-    lightTextColor: #333,
+    lightTextColor: $lightTextDefault,
     // hover 状态背景色
-    defaultHover: darken($default, 3%),
+    defaultHover: $hoverDefault,
     // Active 状态背景色
-    defaultActive: darken($default, 10%),
+    defaultActive: $activeDefault,
     // 简约的 hover 状态背景色
-    lightHover: darken($lightDefault, 3%),
+    lightHover: $hoverDefault,
     // 简约的 Active 状态背景色
-    lightActive: darken($lightDefault, 9%)),
+    lightActive: $activeDefault),
   (name: 'primary',
     default: $primary,
     light: $lightPrimary,
-    defaultTextColor: #fff,
-    lightTextColor: #2d5af1,
-    defaultHover: lighten($primary, 10%),
-    defaultActive: darken($primary, 10%),
-    lightHover: lighten($lightPrimary, 3%),
-    lightActive: darken($lightPrimary, 3%)),
+    defaultTextColor: $fontPrimary,
+    lightTextColor: $lightTextPrimary,
+    defaultHover: $hoverPrimary,
+    defaultActive: $activePrimary,
+    lightHover: $hoverPrimary,
+    lightActive: $activePrimary),
   (name: 'success',
     default: $success,
     light: $lightSuccess,
-    defaultTextColor: #fff,
-    lightTextColor: #52b35e,
-    defaultHover: lighten($success, 10%),
-    defaultActive: darken($success, 10%),
-    lightHover: lighten($lightSuccess, 3%),
-    lightActive: darken($lightSuccess, 3%)),
+    defaultTextColor: $fontSuccess,
+    lightTextColor: $lightTextSuccess,
+    defaultHover: $hoverSuccess,
+    defaultActive: $activeSuccess,
+    lightHover: $hoverSuccess,
+    lightActive: $activeSuccess),
   (name: 'danger',
     default: $danger,
     light: $lightDanger,
-    defaultTextColor: #fff,
-    lightTextColor: #ff0200,
-    defaultHover: lighten($danger, 17%),
-    defaultActive: darken($danger, 10%),
-    lightHover: lighten($lightDanger, 3%),
-    lightActive: darken($lightDanger, 3%)),
+    defaultTextColor: $fontDanger,
+    lightTextColor: $lightTextDanger,
+    defaultHover: $hoverDanger,
+    defaultActive: $activeDanger,
+    lightHover: $hoverDanger,
+    lightActive: $activeDanger),
   (name: 'warning',
     default: $warning,
     light: $lightWarning,
-    defaultTextColor: #fff,
-    lightTextColor: #fcc202,
-    defaultHover: lighten($warning, 14%),
-    defaultActive: darken($warning, 10%),
-    lightHover: lighten($lightWarning, 3%),
-    lightActive: darken($lightWarning, 3%)),
+    defaultTextColor: $fontWarning,
+    lightTextColor: $lightTextWarning,
+    defaultHover: $hoverWarning,
+    defaultActive: $activeWarning,
+    lightHover: $hoverWarning,
+    lightActive: $activeWarning),
   (name: 'info',
     default: $info,
     light: $lightInfo,
-    defaultTextColor: #fff,
-    lightTextColor: #fcc202,
-    defaultHover: lighten($info, 14%),
-    defaultActive: darken($info, 10%),
-    lightHover: lighten($lightInfo, 3%),
-    lightActive: darken($lightInfo, 3%))
+    defaultTextColor: $fontInfo,
+    lightTextColor: $lightTextInfo,
+    defaultHover: $hoverInfo,
+    defaultActive: $activeInfo,
+    lightHover: $hoverInfo,
+    lightActive: $activeInfo)
 );

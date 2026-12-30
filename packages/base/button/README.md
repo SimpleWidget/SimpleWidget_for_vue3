@@ -105,20 +105,20 @@
 ## 不同尺寸按钮
 Button 组件提供除了默认值以外的三种尺寸，可以在不同场景下选择合适的按钮尺寸。
 
-:::demo 额外的尺寸：`medium`、`small`、`mini`，通过设置`size`属性来配置它们。
+:::demo 额外的尺寸：`middle`、`small`、`mini`，通过设置`size`属性来配置它们。
 
 ```html
 <template>
 	<div style="margin-bottom:10px">
 		<sw-button>默认按钮</sw-button>
-		<sw-button size="medium">中等按钮</sw-button>
+		<sw-button size="middle">中等按钮</sw-button>
 		<sw-button size="small">小型按钮</sw-button>
 		<sw-button size="mini">超小按钮</sw-button>
 	</div>
 
 	<div>
 		<sw-button>默认按钮</sw-button>
-		<sw-button size="medium" round>中等按钮</sw-button>
+		<sw-button size="middle" round>中等按钮</sw-button>
 		<sw-button size="small" round>小型按钮</sw-button>
 		<sw-button size="mini" round>超小按钮</sw-button>
 	</div>
@@ -150,7 +150,7 @@ button、submit、reset通过设置native-type属性来配置它们。
 
 | 参数        | 说明           | 类型    | 可选值                                             | 默认值 |
 | ----------- | -------------- | ------- | -------------------------------------------------- | ------ |
-| size        | 尺寸           | string  | medium / small / mini                              | —      |
+| size        | 尺寸           | string  | middle / small / mini                              | —      |
 | type        | 类型           | string  | primary / success / warning / danger / info / text | —      |
 | plain       | 是否朴素按钮   | boolean | —                                                  | false  |
 | round       | 是否圆角按钮   | boolean | —                                                  | false  |

@@ -1,3 +1,5 @@
+@import './common/base.scss';
+
 .sw-ripple {
   position: relative;
   overflow: hidden;
@@ -15,13 +17,14 @@
   }
 }
 
+// startOpacity / endOpacity 由组件通过 CSS 变量注入
 @keyframes sw-ripple-animation {
   0% {
     transform: translate(-50%, -50%) scale(0);
-    opacity: 0.6;
+    opacity: var(--sw-ripple-start-opacity, 0.6);
   }
   100% {
     transform: translate(-50%, -50%) scale(20);
-    opacity: 0;
+    opacity: var(--sw-ripple-end-opacity, 0);
   }
 }

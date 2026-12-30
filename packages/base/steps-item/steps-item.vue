@@ -1,14 +1,18 @@
 <script lang="ts" setup>
-import { inject, computed, onMounted, ref } from 'vue';
+import { inject, computed, ref } from 'vue';
 
-interface StepsItemProps {
+export type StepsStatus = 'wait' | 'active' | 'finish' | 'error';
+
+export interface StepsItemProps {
   title: string;
   description?: string;
-  status?: 'wait' | 'active' | 'finish' | 'error';
+  /** 显式指定状态; 不传时根据 Steps 的 current 自动推导 */
+  status?: StepsStatus;
 }
 
 const props = withDefaults(defineProps<StepsItemProps>(), {
-  status: 'wait',
+  description: '',
+  status: undefined,
 });
 
 const steps = inject<{
@@ -20,14 +24,24 @@ const steps = inject<{
 const instanceId = ref(Math.random());
 const index = computed(() => steps.getItemIndex(instanceId.value));
 
-onMounted(() => {
-  steps.registerItem(instanceId.value);
-});
+// 在 setup 阶段登记序号, 保证首次渲染就能拿到正确的 index
+steps.registerItem(instanceId.value);
 
-const status = computed(() => {
-  if (props.status === 'active') return 'active';
-  if (props.status === 'finish') return 'finish';
-  if (props.status === 'error') return 'error';
+/**
+ * 状态推导规则:
+ * - 显式传入 status 时以 status 为准;
+ * - 否则按照 Steps 的 current 推导:
+ *   current 为从 1 开始的序号, 序号小于 current 的步骤为已完成(finish),
+ *   等于 current 的步骤为进行中(active), 大于 current 的步骤为等待中(wait)。
+ */
+const status = computed<StepsStatus>(() => {
+  if (props.status) {
+    return props.status;
+  }
+  const current = steps.current.value;
+  const position = index.value + 1;
+  if (position < current) return 'finish';
+  if (position === current) return 'active';
   return 'wait';
 });
 </script>

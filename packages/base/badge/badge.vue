@@ -2,7 +2,7 @@
   <div class="sw-badge" :class="classList">
     <slot />
     <transition name="sw-badge">
-      <sup v-if="isShow" class="sw-badge__content" :class="{ 'sw-badge__dot': dot }">
+      <sup v-if="isShow" class="sw-badge__content" :class="{ 'sw-badge__dot': dot }" :style="contentStyle">
         {{ displayValue }}
       </sup>
     </transition>
@@ -12,9 +12,9 @@
 <script lang="ts" setup>
 import { computed } from 'vue';
 
-type BadgeType = 'primary' | 'success' | 'warning' | 'danger' | 'info' | 'default';
+export type BadgeType = 'primary' | 'success' | 'warning' | 'danger' | 'info' | 'default';
 
-interface BadgeProps {
+export interface BadgeProps {
   value?: string | number;
   max?: number;
   dot?: boolean;
@@ -32,10 +32,15 @@ const props = withDefaults(defineProps<BadgeProps>(), {
   type: 'danger',
 });
 
-const classList = computed(() => [
-  `sw-badge-${props.type}`,
-  { 'sw-badge-dot': props.dot },
-]);
+const classList = computed(() => [`sw-badge-${props.type}`, { 'sw-badge-dot': props.dot }]);
+
+/** 自定义背景色与文字颜色, 作用于徽标内容 */
+const contentStyle = computed(() => {
+  const style: Record<string, string> = {};
+  if (props.background) style.backgroundColor = props.background;
+  if (props.color) style.color = props.color;
+  return style;
+});
 
 const displayValue = computed(() => {
   if (props.dot) return '';

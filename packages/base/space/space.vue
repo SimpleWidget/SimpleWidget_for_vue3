@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { computed } from 'vue';
 
-interface SpaceProps {
+export interface SpaceProps {
   size?: 'small' | 'middle' | 'large';
   direction?: 'horizontal' | 'vertical';
 }
