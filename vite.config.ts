@@ -24,6 +24,8 @@ export default defineConfig({
   build: {
     rollupOptions: {
       input: { index: entry },
+      // 非 lib 模式下 vite 默认会丢弃入口的导出, 这里必须显式保留
+      preserveEntrySignatures: 'exports-only',
       // vue 作为 peerDependency, 不打进产物
       external: ['vue', '@vue/shared', '@vue/runtime-core', '@vue/runtime-dom'],
       output: [

@@ -47,8 +47,8 @@
     "./package.json": "./package.json"
   },
   "sideEffects": [
-    "*.css",
-    "*.scss"
+    "**/*.css",
+    "**/*.scss"
   ],
   "peerDependencies": {
     "vue": "^3.2.0"
