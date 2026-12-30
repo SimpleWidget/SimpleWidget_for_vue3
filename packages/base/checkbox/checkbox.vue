@@ -23,7 +23,11 @@ const emit = defineEmits<{
 }>();
 
 /** 获取父组件注入 */
-const parentInject = inject<{ modelValue: boolean | CheckboxValue[]; disabled?: boolean } | null>('checkboxGroup', null);
+const parentInject = inject<{
+  modelValue: boolean | CheckboxValue[];
+  disabled?: boolean;
+  setChange?: (val: CheckboxValue[]) => void;
+} | null>('checkboxGroup', null);
 
 /** 在 CheckboxGroup 中，label 即为选项值 */
 const groupValue = computed(() => props.label as CheckboxValue);
@@ -73,8 +77,13 @@ function handleChange(e: Event) {
       const idx = arr.indexOf(groupValue.value);
       if (idx > -1) arr.splice(idx, 1);
     }
-    emit('update:modelValue', arr);
-    emit('change', arr);
+    // 在 CheckboxGroup 中, 由分组统一抛出 update:modelValue / change
+    if (parentInject.setChange) {
+      parentInject.setChange(arr);
+    } else {
+      emit('update:modelValue', arr);
+      emit('change', arr);
+    }
   } else {
     emit('update:modelValue', target.checked);
     emit('change', target.checked);

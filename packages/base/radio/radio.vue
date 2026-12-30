@@ -17,7 +17,11 @@ const emit = defineEmits<{
   (e: 'change', value: string | number): void;
 }>();
 
-const parentInject = inject<{ modelValue: string | number; disabled?: boolean } | null>('radioGroup', null);
+const parentInject = inject<{
+  modelValue: string | number;
+  disabled?: boolean;
+  setChange?: (val: string | number) => void;
+} | null>('radioGroup', null);
 
 const keyword = computed({
   get: () => parentInject?.modelValue ?? props.modelValue,
@@ -40,7 +44,11 @@ const classes = computed(() => ({
 
 function handleChange(e: Event) {
   const target = e.target as HTMLInputElement;
-  if (target.checked) {
+  if (!target.checked) return;
+  // 在 RadioGroup 中, 由分组统一抛出 update:modelValue / change
+  if (parentInject?.setChange) {
+    parentInject.setChange(props.label as string | number);
+  } else {
     emit('update:modelValue', props.label as string | number);
     emit('change', props.label as string | number);
   }

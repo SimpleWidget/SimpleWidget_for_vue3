@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { inject, computed, onMounted, ref } from 'vue';
+import { inject, computed, ref } from 'vue';
 
 export type StepsStatus = 'wait' | 'active' | 'finish' | 'error';
 
@@ -24,9 +24,8 @@ const steps = inject<{
 const instanceId = ref(Math.random());
 const index = computed(() => steps.getItemIndex(instanceId.value));
 
-onMounted(() => {
-  steps.registerItem(instanceId.value);
-});
+// 在 setup 阶段登记序号, 保证首次渲染就能拿到正确的 index
+steps.registerItem(instanceId.value);
 
 /**
  * 状态推导规则:

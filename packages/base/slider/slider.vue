@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { computed, ref, onBeforeUnmount } from 'vue';
+import { computed, ref, watch, onBeforeUnmount } from 'vue';
 
 export interface SliderProps {
   modelValue?: number;
@@ -27,10 +27,23 @@ const emit = defineEmits<{
 const trackRef = ref<HTMLElement | null>(null);
 const dragging = ref(false);
 
+/**
+ * 内部值: 拖拽过程中即使父组件没有同步 modelValue, 滑块也能跟手,
+ * 父组件更新 modelValue 时再同步回来。
+ */
+const currentValue = ref(props.modelValue);
+
+watch(
+  () => props.modelValue,
+  (val) => {
+    currentValue.value = val;
+  },
+);
+
 const percentage = computed(() => {
   const range = props.max - props.min;
   if (range <= 0) return 0;
-  const value = Math.min(Math.max(props.modelValue, props.min), props.max);
+  const value = Math.min(Math.max(currentValue.value, props.min), props.max);
   return ((value - props.min) / range) * 100;
 });
 
@@ -45,7 +58,7 @@ const supportsPointerEvent = typeof window !== 'undefined' && typeof (window as 
 /** 将数值限制在 [min, max] 并对齐到 step */
 const alignToStep = (value: number): number => {
   const { min, max, step } = props;
-  if (!Number.isFinite(value)) return props.modelValue;
+  if (!Number.isFinite(value)) return currentValue.value;
   let result = Math.min(Math.max(value, min), max);
   if (step > 0) {
     const steps = Math.round((result - min) / step);
@@ -59,7 +72,8 @@ const alignToStep = (value: number): number => {
 /** 触发值更新 */
 const updateValue = (value: number) => {
   const next = alignToStep(value);
-  if (next === props.modelValue) return;
+  if (next === currentValue.value) return;
+  currentValue.value = next;
   emit('update:modelValue', next);
   emit('change', next);
 };
@@ -67,9 +81,9 @@ const updateValue = (value: number) => {
 /** 根据轨道上的横坐标换算数值 */
 const valueFromPosition = (clientX: number): number => {
   const track = trackRef.value;
-  if (!track) return props.modelValue;
+  if (!track) return currentValue.value;
   const rect = track.getBoundingClientRect();
-  if (!rect.width) return props.modelValue;
+  if (!rect.width) return currentValue.value;
   const ratio = Math.min(Math.max((clientX - rect.left) / rect.width, 0), 1);
   return props.min + ratio * (props.max - props.min);
 };
@@ -185,7 +199,7 @@ onBeforeUnmount(() => {
         role="slider"
         :aria-valuemin="min"
         :aria-valuemax="max"
-        :aria-valuenow="modelValue"
+        :aria-valuenow="currentValue"
         :aria-disabled="disabled"
         :style="{ left: percentage + '%' }"
         @pointerdown="handleThumbDown"
@@ -197,7 +211,7 @@ onBeforeUnmount(() => {
       v-if="showInput"
       type="number"
       class="sw-slider__input"
-      :value="modelValue"
+      :value="currentValue"
       :min="min"
       :max="max"
       :step="step"

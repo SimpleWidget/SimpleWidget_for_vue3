@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { ref, computed, watch, onMounted, provide } from 'vue';
+import { ref, computed, watch, provide } from 'vue';
 import TreeNode from '../tree-node/tree-node.vue';
 import { getNodeKey, collectNodeKeys, collectExpandableKeys } from './types';
 import type { TreeNodeData } from './types';
@@ -114,11 +114,10 @@ const applyExpandAll = () => {
   expandedKeys.value = collectExpandableKeys(props.data);
 };
 
-onMounted(() => {
-  if (props.defaultExpandAll) {
-    applyExpandAll();
-  }
-});
+// 首次渲染前就展开, 避免出现"先折叠再展开"的闪烁
+if (props.defaultExpandAll) {
+  applyExpandAll();
+}
 
 watch(
   () => props.defaultExpandAll,

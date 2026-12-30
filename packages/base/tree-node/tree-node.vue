@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { inject, computed, ref, watchEffect } from 'vue';
+import { inject, computed, ref, watchEffect, useSlots } from 'vue';
 import { getNodeKey } from '../tree/types';
 import type { TreeNodeData } from '../tree/types';
 
@@ -45,7 +45,10 @@ const node = computed<TreeNodeData>(() => ({
 /** 当前节点的唯一标识, 与 Tree 保持同一套规则 */
 const key = computed(() => getNodeKey(node.value));
 
-const hasChildren = computed(() => props.children.length > 0);
+const slots = useSlots();
+
+/** 子节点既可以来自 children 数据, 也可以来自默认插槽 */
+const hasChildren = computed(() => props.children.length > 0 || !!slots.default);
 
 const isExpanded = computed(() => {
   return tree?.expandedKeys.value.includes(key.value) ?? false;

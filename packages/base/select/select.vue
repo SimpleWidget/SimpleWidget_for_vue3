@@ -115,9 +115,10 @@ function handleBlur() {
   emit('blur');
 }
 
-/** 筛选框内按下回车: 选中第一个可用项 */
+/** 筛选框内按下回车: 选中第一个匹配的可用项 */
 function handleFilterEnter() {
-  const target = optionList.value.find((item) => !item.disabled);
+  const keyword = filterText.value.trim().toLowerCase();
+  const target = optionList.value.find((item) => !item.disabled && (!keyword || item.label.toLowerCase().includes(keyword)));
   if (target) {
     handleOptionClick(target.value, target.label);
   }
