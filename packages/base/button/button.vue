@@ -8,7 +8,7 @@
 -->
 
 <template>
-  <button class="sw-button" :class="classes" :type="nativeType" :disabled="disabled || loading">
+  <button class="sw-button" :class="classes" :type="nativeType" :disabled="disabled || loading" @click="handleClick">
     <span v-if="loading" class="sw-button__loading" />
     <slot />
   </button>
@@ -32,6 +32,16 @@ export interface ButtonProps {
 const props = withDefaults(defineProps<ButtonProps>(), {
   nativeType: 'button',
 });
+
+// 显式声明 click 事件，与 Vue 2 和 React 的 API 面保持一致。
+// 载荷是原始的鼠标事件对象。
+const emit = defineEmits<{
+  (e: 'click', event: MouseEvent): void;
+}>();
+
+const handleClick = (event: MouseEvent) => {
+  emit('click', event);
+};
 
 const classes = computed(() => {
   return [

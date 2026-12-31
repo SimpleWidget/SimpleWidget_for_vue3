@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { mount } from '@vue/test-utils';
 import { SButton } from '../packages/base/button';
 
@@ -35,5 +35,25 @@ describe('SButton', () => {
     expect(wrapper.classes()).toContain('sw-button-loading');
     expect(wrapper.find('.sw-button__loading').exists()).toBe(true);
     expect(wrapper.attributes('disabled')).toBeDefined();
+  });
+
+  it('emits click with the native mouse event', async () => {
+    const wrapper = mount(SButton);
+    await wrapper.trigger('click');
+    expect(wrapper.emitted('click')).toHaveLength(1);
+    expect(wrapper.emitted('click')![0][0]).toBeInstanceOf(Event);
+  });
+
+  it('emits click exactly once', async () => {
+    const onClick = vi.fn();
+    const wrapper = mount(SButton, { props: { onClick } });
+    await wrapper.trigger('click');
+    expect(onClick).toHaveBeenCalledTimes(1);
+  });
+
+  it('does not emit click while disabled', async () => {
+    const wrapper = mount(SButton, { props: { disabled: true } });
+    await wrapper.trigger('click');
+    expect(wrapper.emitted('click')).toBeUndefined();
   });
 });
