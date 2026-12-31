@@ -47,7 +47,7 @@ jobs:
           test -f dist/style.css
           test -f dist/types/index.d.ts
           test -f dist/sw-icons.woff
-          # @font-face 只能出现一次
+          # @font-face must be emitted exactly once
           test "$(grep -o '@font-face' dist/style.css | wc -l)" -eq "1"
-          # 字体文件必须真的被产出
+          # the font file must really be in the output
           grep -q 'sw-icons.woff' dist/style.css
